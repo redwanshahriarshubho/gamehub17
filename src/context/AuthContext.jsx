@@ -13,13 +13,13 @@ import { auth } from '../firebase/config';
 
 const AuthContext = createContext();
 
-const useAuth = () => {
+export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 };
 
-const AuthProvider = ({ children }) => {
+export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -54,8 +54,8 @@ const AuthProvider = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-gray-900">
-        <div className="text-cyan-400 text-xl">Loading...</div>
+      <div className="flex justify-center items-center min-h-screen bg-dark-bg">
+        <div className="text-neon-teal text-xl animate-spin">Loading...</div>
       </div>
     );
   }
@@ -66,6 +66,3 @@ const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
-// Export only components (fixes fast-refresh)
-export { AuthProvider, useAuth };

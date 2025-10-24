@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');
@@ -7,19 +8,37 @@ const Newsletter = () => {
 
   const handleSubscribe = (e) => {
     e.preventDefault();
+    // Mock API call
     setSubscribed(true);
     setTimeout(() => setSubscribed(false), 3000);
     setEmail('');
   };
 
   return (
-    <section className="bg-gradient-to-r from-purple-900/50 to-pink-900/50 rounded-xl p-8">
+    <section className="bg-gradient-to-r from-neon-purple/20 to-neon-teal/20 rounded-xl p-8 mb-12">
       <div className="max-w-2xl mx-auto text-center">
-        <Mail className="w-12 h-12 text-purple-300 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold text-white mb-4">Stay Updated!</h2>
-        <p className="text-gray-300 mb-6">
-          Subscribe to our newsletter and get the latest game releases and updates directly in your inbox.
-        </p>
+        <motion.div 
+          initial={{ scale: 0.8, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          className="mb-4"
+        >
+          <Mail className="w-12 h-12 text-neon-teal mx-auto" />
+        </motion.div>
+        <motion.h2 
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          className="text-3xl font-bold text-white mb-4"
+        >
+          Stay in the Loop!
+        </motion.h2>
+        <motion.p 
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="text-gray-300 mb-6"
+        >
+          Get exclusive drops, betas, and dev updates straight to your inbox.
+        </motion.p>
         <form onSubmit={handleSubscribe} className="flex gap-4">
           <input
             type="email"
@@ -27,17 +46,23 @@ const Newsletter = () => {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
             required
-            className="flex-1 px-4 py-3 rounded-lg bg-gray-800 text-white border border-purple-500 focus:outline-none focus:border-purple-400"
+            className="flex-1 px-4 py-3 rounded-lg bg-dark-card/50 text-white border border-neon-purple/50 focus:border-neon-teal focus:outline-none transition-colors"
           />
           <button
             type="submit"
-            className="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-lg font-semibold transition-colors"
+            className="bg-neon-teal hover:bg-neon-purple px-8 py-3 rounded-lg font-semibold transition-colors"
           >
             Subscribe
           </button>
         </form>
         {subscribed && (
-          <p className="text-green-400 mt-4">Thanks for subscribing! 🎮</p>
+          <motion.p 
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="text-green-400 mt-4"
+          >
+            Locked in! 🎮 Check your inbox.
+          </motion.p>
         )}
       </div>
     </section>

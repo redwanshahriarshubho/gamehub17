@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { motion } from 'framer-motion';
 
 const Register = () => {
-  const { register: registerUser, loginWithGoogle, updateUserProfile } = useAuth();
+  const { register, loginWithGoogle, updateUserProfile } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: '', email: '', photoURL: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
@@ -12,9 +13,9 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
 
   const validatePassword = (password) => {
-    if (password.length < 6) return 'Password must be at least 6 characters';
-    if (!/[A-Z]/.test(password)) return 'Password must contain an uppercase letter';
-    if (!/[a-z]/.test(password)) return 'Password must contain a lowercase letter';
+    if (password.length < 6) return 'Password too short (min 6 chars)';
+    if (!/[A-Z]/.test(password)) return 'Needs uppercase letter';
+    if (!/[a-z]/.test(password)) return 'Needs lowercase letter';
     return '';
   };
 
@@ -30,11 +31,11 @@ const Register = () => {
 
     setLoading(true);
     try {
-      await registerUser(formData.email, formData.password);
+      const userCredential = await register(formData.email, formData.password);
       await updateUserProfile({ displayName: formData.name, photoURL: formData.photoURL });
       navigate('/');
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      setError('Signup failed—email in use? Try another.');
     } finally {
       setLoading(false);
     }
@@ -47,33 +48,47 @@ const Register = () => {
       await loginWithGoogle();
       navigate('/');
     } catch (err) {
-      setError('Google login failed');
+      setError('Google signup hiccup—retry.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="max-w-md mx-auto">
-      <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-8 shadow-2xl">
-        <h2 className="text-3xl font-bold text-white mb-6 text-center">Create Account</h2>
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="max-w-md mx-auto"
+    >
+      <div className="bg-dark-card/50 backdrop-blur-md rounded-xl p-8 shadow-2xl border border-neon-teal/30">
+        <motion.h2 
+          className="text-3xl font-bold text-white mb-6 text-center"
+          initial={{ scale: 0.9 }}
+          animate={{ scale: 1 }}
+        >
+          Join the Squad
+        </motion.h2>
         
         {error && (
-          <div className="bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4">
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4"
+          >
             {error}
-          </div>
+          </motion.div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-gray-300 mb-2">Name</label>
+            <label className="block text-gray-300 mb-2">Gamer Tag</label>
             <input
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
-              className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-purple-500 focus:outline-none"
-              placeholder="John Doe"
+              className="w-full px-4 py-3 rounded-lg bg-dark-card/50 text-white border border-neon-purple/50 focus:border-neon-teal focus:outline-none transition-colors"
+              placeholder="EpicGamer42"
             />
           </div>
 
@@ -84,19 +99,19 @@ const Register = () => {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
-              className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-purple-500 focus:outline-none"
-              placeholder="your@email.com"
+              className="w-full px-4 py-3 rounded-lg bg-dark-card/50 text-white border border-neon-purple/50 focus:border-neon-teal focus:outline-none transition-colors"
+              placeholder="epic@hub.com"
             />
           </div>
 
           <div>
-            <label className="block text-gray-300 mb-2">Photo URL (Optional)</label>
+            <label className="block text-gray-300 mb-2">Avatar URL (Optional)</label>
             <input
               type="url"
               value={formData.photoURL}
               onChange={(e) => setFormData({ ...formData, photoURL: e.target.value })}
-              className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-purple-500 focus:outline-none"
-              placeholder="https://example.com/photo.jpg"
+              className="w-full px-4 py-3 rounded-lg bg-dark-card/50 text-white border border-neon-purple/50 focus:border-neon-teal focus:outline-none transition-colors"
+              placeholder="https://example.com/avatar.jpg"
             />
           </div>
 
@@ -108,8 +123,8 @@ const Register = () => {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
-                className="w-full px-4 py-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-purple-500 focus:outline-none"
-                placeholder="••••••••"
+                className="w-full px-4 py-3 rounded-lg bg-dark-card/50 text-white border border-neon-purple/50 focus:border-neon-teal focus:outline-none transition-colors pr-10"
+                placeholder="SecurePass123"
               />
               <button
                 type="button"
@@ -120,22 +135,22 @@ const Register = () => {
               </button>
             </div>
             <p className="text-gray-400 text-xs mt-1">
-              Must be 6+ characters with uppercase and lowercase letters
+              6+ chars, 1 upper, 1 lower.
             </p>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
+            className="w-full bg-neon-purple hover:bg-neon-teal text-white font-bold py-3 rounded-lg transition-colors disabled:opacity-50"
           >
-            {loading ? 'Creating Account...' : 'Register'}
+            {loading ? 'Creating...' : 'Sign Up'}
           </button>
         </form>
 
         <div className="my-6 flex items-center">
           <div className="flex-1 border-t border-gray-600"></div>
-          <span className="px-4 text-gray-400">OR</span>
+          <span className="px-4 text-gray-400">or</span>
           <div className="flex-1 border-t border-gray-600"></div>
         </div>
 
@@ -144,17 +159,15 @@ const Register = () => {
           disabled={loading}
           className="w-full bg-white hover:bg-gray-100 text-gray-900 font-bold py-3 rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
         >
-          <span>Continue with Google</span>
+          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" className="w-5 h-5" />
+          <span>Google Join</span>
         </button>
 
         <p className="text-center text-gray-400 mt-6">
-          Already have an account?{' '}
-          <Link to="/login" className="text-purple-400 hover:text-purple-300 font-semibold">
-            Login
-          </Link>
+          Already in? <Link to="/login" className="text-neon-purple hover:text-neon-teal font-semibold">Sign In</Link>
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

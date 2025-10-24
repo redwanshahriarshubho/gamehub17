@@ -12,26 +12,28 @@ import ForgotPassword from './pages/ForgotPassword';
 import Profile from './pages/Profile';
 import UpdateProfile from './pages/UpdateProfile';
 import NotFound from './pages/NotFound';
+import Deals from './pages/Deals';
 import PrivateRoute from './components/PrivateRoute';
 
-// Dynamic Title Updater Component
+// Dynamic Title Updater
 function TitleUpdater() {
   const location = useLocation();
   useEffect(() => {
     const titles = {
-      '/': 'GameHub - Discover Amazing Games',
-      '/all-games': 'All Games - GameHub',
+      '/': 'GameHub - Dive into Epic Worlds',
+      '/all-games': 'Game Gallery - GameHub',
       '/login': 'Login - GameHub',
       '/register': 'Register - GameHub',
       '/profile': 'My Profile - GameHub',
       '/update-profile': 'Update Profile - GameHub',
       '/forgot-password': 'Forgot Password - GameHub',
+      '/deals': 'Hot Deals - GameHub',
     };
     
     if (location.pathname.startsWith('/game/')) {
       document.title = 'Game Details - GameHub';
     } else {
-      document.title = titles[location.pathname] || '404 Not Found - GameHub';
+      document.title = titles[location.pathname] || 'Page Not Found - GameHub';
     }
   }, [location]);
   return null;
@@ -42,7 +44,7 @@ function App() {
     <AuthProvider>
       <Router>
         <TitleUpdater />
-        <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white flex flex-col">
+        <div className="min-h-screen bg-gradient-to-br from-dark-bg via-gray-900 to-black text-white flex flex-col">
           <Navbar />
           <main className="flex-1 container mx-auto px-4 py-8">
             <Routes>
@@ -56,6 +58,7 @@ function App() {
                   </PrivateRoute>
                 } 
               />
+              <Route path="/deals" element={<Deals />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
