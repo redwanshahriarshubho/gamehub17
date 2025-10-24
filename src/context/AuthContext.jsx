@@ -1,25 +1,25 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { 
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut,
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  signOut, 
   onAuthStateChanged,
-  GoogleAuthProvider,
-  signInWithPopup,
-  sendPasswordResetEmail,
+  GoogleAuthProvider, 
+  signInWithPopup, 
+  sendPasswordResetEmail, 
   updateProfile
 } from 'firebase/auth';
 import { auth } from '../firebase/config';
 
 const AuthContext = createContext();
 
-export const useAuth = () => {
+const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
+const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -31,45 +31,41 @@ export const AuthProvider = ({ children }) => {
     return unsubscribe;
   }, []);
 
-  const login = (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password);
-  };
-
-  const register = (email, password) => {
-    return createUserWithEmailAndPassword(auth, email, password);
-  };
-
+  const login = (email, password) => signInWithEmailAndPassword(auth, email, password);
+  const register = (email, password) => createUserWithEmailAndPassword(auth, email, password);
   const loginWithGoogle = () => {
     const provider = new GoogleAuthProvider();
     return signInWithPopup(auth, provider);
   };
-
-  const logout = () => {
-    return signOut(auth);
-  };
-
-  const resetPassword = (email) => {
-    return sendPasswordResetEmail(auth, email);
-  };
-
-  const updateUserProfile = (updates) => {
-    return updateProfile(auth.currentUser, updates);
-  };
+  const logout = () => signOut(auth);
+  const resetPassword = (email) => sendPasswordResetEmail(auth, email);
+  const updateUserProfile = (updates) => updateProfile(auth.currentUser, updates);
 
   const value = {
-    user,
-    login,
-    register,
-    logout,
-    loginWithGoogle,
-    resetPassword,
-    updateUserProfile,
+    user, 
+    login, 
+    register, 
+    logout, 
+    loginWithGoogle, 
+    resetPassword, 
+    updateUserProfile, 
     loading
   };
 
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-gray-900">
+        <div className="text-cyan-400 text-xl">Loading...</div>
+      </div>
+    );
+  }
+
   return (
     <AuthContext.Provider value={value}>
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 };
+
+// Export only components (fixes fast-refresh)
+export { AuthProvider, useAuth };

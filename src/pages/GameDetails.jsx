@@ -34,7 +34,7 @@ const GameDetails = () => {
 
           <p className="text-gray-300 text-lg leading-relaxed mb-8">{game.description}</p>
 
-          
+          <a
             href={game.downloadLink}
             target="_blank"
             rel="noopener noreferrer"

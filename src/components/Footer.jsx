@@ -1,15 +1,42 @@
-import { GamepadIcon } from 'lucide-react';
+import { Facebook, Twitter, Youtube, Discord } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 text-white py-8 mt-auto">
-      <div className="container mx-auto px-4 text-center">
-        <div className="flex items-center justify-center space-x-2 mb-4">
-          <GamepadIcon className="w-6 h-6 text-purple-400" />
-          <span className="text-xl font-bold">GameHub</span>
+    <footer className="bg-black/80 backdrop-blur-md text-white py-8 mt-auto border-t border-teal-500/30">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div className="col-span-1 md:col-span-2">
+            <div className="flex items-center space-x-2 mb-4">
+              <span className="text-2xl font-bold text-teal-300">🕹️ GameStore</span>
+            </div>
+            <p className="text-gray-400">Your ultimate destination for next-gen gaming experiences. Play. Discover. Dominate.</p>
+          </div>
+          <div>
+            <h4 className="text-teal-300 font-semibold mb-4">Explore</h4>
+            <ul className="space-y-2 text-gray-400">
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Home</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Store</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Categories</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Deals</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-teal-300 font-semibold mb-4">Support</h4>
+            <ul className="space-y-2 text-gray-400">
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">FAQs</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Privacy Policy</a></li>
+              <li><a href="#" className="hover:text-teal-300 transition-colors">Terms</a></li>
+            </ul>
+          </div>
         </div>
-        <p className="text-gray-400">© 2025 GameHub. All rights reserved.</p>
-        <p className="text-gray-500 text-sm mt-2">Discover and support indie game developers</p>
+        <div className="flex justify-center space-x-6 mb-4">
+          <a href="#" className="text-teal-400 hover:text-teal-300 transition-colors"><Facebook size={24} /></a>
+          <a href="#" className="text-teal-400 hover:text-teal-300 transition-colors"><Twitter size={24} /></a>
+          <a href="#" className="text-teal-400 hover:text-teal-300 transition-colors"><Youtube size={24} /></a>
+          <a href="#" className="text-teal-400 hover:text-teal-300 transition-colors"><Discord size={24} /></a>
+        </div>
+        <p className="text-center text-gray-500">© 2025 Samim Islam. All rights reserved.</p>
       </div>
     </footer>
   );

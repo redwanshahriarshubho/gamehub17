@@ -1,90 +1,81 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GamepadIcon, Home, LogOut, User } from 'lucide-react';
+import { Menu, X, Gamepad, HomeIcon, LogOut, User } from 'lucide-react'; // Use HomeIcon for home
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
-    try {
-      await logout();
-      navigate('/');
-      setShowProfileMenu(false);
-    } catch (error) {
-      console.error('Logout failed:', error);
-    }
+    await logout();
+    navigate('/');
+    setShowProfileMenu(false);
   };
 
   return (
-    <nav className="bg-gradient-to-r from-purple-900 via-indigo-900 to-blue-900 text-white shadow-lg sticky top-0 z-50">
+    <nav className="bg-black/80 backdrop-blur-md text-white shadow-lg sticky top-0 z-50 border-b border-teal-500/30">
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center space-x-2 hover:scale-105 transition-transform">
-            <GamepadIcon className="w-8 h-8 text-purple-300" />
-            <span className="text-2xl font-bold bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
-              GameHub
-            </span>
+            <Gamepad className="w-8 h-8 text-teal-400 glow-effect" />
+            <span className="text-2xl font-bold text-teal-300">🕹️ GameStore</span>
           </Link>
           
-          <div className="flex items-center space-x-6">
-            <Link to="/" className="flex items-center space-x-1 hover:text-purple-300 transition-colors">
-              <Home className="w-4 h-4" />
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center space-x-6">
+            <Link to="/" className="flex items-center space-x-1 hover:text-teal-300 transition-colors">
+              <HomeIcon className="w-4 h-4" />
               <span>Home</span>
             </Link>
-            
-            <Link to="/all-games" className="flex items-center space-x-1 hover:text-purple-300 transition-colors">
-              <GamepadIcon className="w-4 h-4" />
-              <span>All Games</span>
+            <Link to="/all-games" className="flex items-center space-x-1 hover:text-teal-300 transition-colors">
+              <Gamepad className="w-4 h-4" />
+              <span>Game Gallery</span>
             </Link>
-            
             {!user ? (
-              <>
-                <Link to="/login" className="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition-colors">
-                  Login
-                </Link>
-                <Link to="/register" className="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg transition-colors">
-                  Register
-                </Link>
-              </>
+              <Link to="/login" className="bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-lg transition-all glow-effect">
+                Login
+              </Link>
             ) : (
               <div className="relative">
-                <button
-                  onClick={() => setShowProfileMenu(!showProfileMenu)}
-                  className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
-                >
-                  <img
-                    src={user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`}
-                    alt="Profile"
-                    className="w-10 h-10 rounded-full border-2 border-purple-300"
-                  />
+                <button onClick={() => setShowProfileMenu(!showProfileMenu)} className="flex items-center space-x-2">
+                  <img src={user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.email}`} alt="Profile" className="w-10 h-10 rounded-full" />
                 </button>
-                
                 {showProfileMenu && (
-                  <div className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl py-2">
-                    <Link
-                      to="/profile"
-                      onClick={() => setShowProfileMenu(false)}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-700 flex items-center space-x-2 block"
-                    >
-                      <User className="w-4 h-4" />
-                      <span>My Profile</span>
+                  <div className="absolute right-0 mt-2 w-48 bg-black/95 backdrop-blur-md rounded-lg shadow-xl py-2 border border-teal-500/50">
+                    <Link to="/profile" onClick={() => setShowProfileMenu(false)} className="px-4 py-2 hover:bg-teal-500/20 flex items-center space-x-2 block">
+                      <User className="w-4 h-4" /> <span>My Profile</span>
                     </Link>
-                    <button
-                      onClick={handleLogout}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-700 flex items-center space-x-2 text-red-400"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Logout</span>
+                    <button onClick={handleLogout} className="px-4 py-2 hover:bg-red-500/20 w-full flex items-center space-x-2 text-red-400">
+                      <LogOut className="w-4 h-4" /> <span>Logout</span>
                     </button>
                   </div>
                 )}
               </div>
             )}
           </div>
+
+          {/* Mobile Menu Button */}
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden">
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-4 space-y-2 border-t border-teal-500/30 pt-4">
+            <Link to="/" className="block py-2 hover:text-teal-300">Home</Link>
+            <Link to="/all-games" className="block py-2 hover:text-teal-300">Game Gallery</Link>
+            {!user ? <Link to="/login" className="block py-2 bg-teal-600 rounded-lg text-center">Login</Link> : (
+              <div>
+                <Link to="/profile" className="block py-2">My Profile</Link>
+                <button onClick={handleLogout} className="block py-2 text-red-400 w-full text-left">Logout</button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );
